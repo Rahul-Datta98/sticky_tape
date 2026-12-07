@@ -1,0 +1,246 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-hand: "Nothing You Could Do", cursive;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --color-lime-sweet: #B6FE00;
+  --color-forest-sweet: #003900;
+  --color-kraft: #C9A276;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #003900;
+  }
+}
+
+/* Tactile crumpled paper crease overlay (pure CSS + inline SVG data URI, zero external requests) */
+.crumpled-paper {
+  position: relative;
+}
+
+.crumpled-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(ellipse at 22% 18%, rgba(255, 255, 255, 0.22) 0%, transparent 45%),
+    radial-gradient(ellipse at 78% 72%, rgba(0, 0, 0, 0.16) 0%, transparent 48%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360' viewBox='0 0 360 360'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.024' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23ffffff' surfaceScale='4.2'%3E%3CfeDistantLight azimuth='38' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='360' height='360' filter='url(%23p)' opacity='0.95'/%3E%3C/svg%3E");
+  background-size: 100% 100%, 100% 100%, 360px 360px;
+}
+
+.crumpled-paper-dark::before {
+  opacity: 0.24;
+  mix-blend-mode: soft-light;
+}
+
+/* Kraft cardboard speckled paper surface */
+.kraft-cardboard {
+  background-color: #C79F73;
+  background-image:
+    radial-gradient(rgba(78, 45, 14, 0.22) 1px, transparent 0),
+    radial-gradient(rgba(116, 72, 24, 0.16) 1.2px, transparent 0),
+    linear-gradient(135deg, rgba(255, 242, 224, 0.14) 0%, transparent 45%, rgba(64, 38, 12, 0.12) 100%);
+  background-size: 26px 26px, 41px 41px, 100% 100%;
+  background-position: 0 0, 13px 17px, 0 0;
+}
+
+/* Realistic semi-translucent masking tape strip with torn edges */
+.masking-tape-strip {
+  background: linear-gradient(
+    90deg,
+    rgba(232, 214, 166, 0.9) 0%,
+    rgba(244, 230, 188, 0.96) 28%,
+    rgba(224, 203, 149, 0.92) 68%,
+    rgba(235, 217, 170, 0.88) 100%
+  );
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  clip-path: polygon(
+    2% 0%, 98% 1%, 100% 18%, 98.5% 36%, 100% 54%, 98.5% 74%, 99.5% 98%,
+    2% 99%, 0% 82%, 1.5% 63%, 0% 42%, 1.5% 22%
+  );
+}
+
+.clear-tape-strip {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(236, 248, 232, 0.24) 45%,
+    rgba(255, 255, 255, 0.46) 100%
+  );
+  border-left: 1px solid rgba(255, 255, 255, 0.32);
+  border-right: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.18);
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 97%, 91% 99%, 83% 96.5%, 74% 99.5%, 64% 97%,
+    52% 100%, 40% 97.5%, 28% 99.5%, 17% 97%, 8% 99%, 0% 97.5%
+  );
+}
+
+.kraft-tape-strip {
+  background: linear-gradient(
+    180deg,
+    #d2aa7f 0%,
+    #c69a6c 48%,
+    #be8f60 66%,
+    #cca174 100%
+  );
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.24), inset 0 0 18px rgba(90, 50, 14, 0.14);
+}
+
+.black-cloth-tape-strip {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 5px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, #1d1e24 0%, #2b2d36 50%, #191a20 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  clip-path: polygon(
+    1% 0%, 99% 2%, 100% 25%, 98.5% 50%, 100% 78%, 99% 99%,
+    1% 98%, 0% 76%, 1.5% 50%, 0% 24%
+  );
+}
+
+.tissue-tape-strip {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(244, 248, 255, 0.92) 45%,
+    rgba(232, 240, 248, 0.84) 100%
+  );
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  clip-path: polygon(
+    2% 1%, 98% 0%, 100% 30%, 98.5% 65%, 99.5% 98%,
+    1.5% 99%, 0% 66%, 1.5% 32%
+  );
+}
+
+/* Exact SweetTape two-layer physical curled tape peel (`.peel` / `.peel-face` / `.peel-flap`) */
+.peel-tape {
+  --peel: 0;
+  --peel-to: 34%;
+  --peel-cut: calc(var(--peel) * var(--peel-to));
+  display: block;
+  position: relative;
+}
+
+.peel-tape-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  clip-path: inset(var(--peel-cut) 0 0 0);
+  will-change: clip-path;
+}
+
+.peel-tape-flap {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  top: calc(-100% + 2 * var(--peel-cut));
+  clip-path: inset(0 0 calc(100% - var(--peel-cut)) 0);
+  transform: scaleY(-1);
+  filter: brightness(calc(1 + var(--peel) * 0.2)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.22));
+  will-change: clip-path, top;
+}
+
+/* Rubbery letter poke hover */
+.poke-char:hover {
+  rotate: var(--poke-rot, 6deg);
+}
+
+/* Custom cursor interactive scaling */
+.sweet-cursor[data-mode="pointer"] svg {
+  transform: scale(1.16);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sweet-cursor[data-mode="grab"] svg {
+  transform: scale(1.24) rotate(-14deg);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sweet-cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Split-letter rolling hover animation */
+.split-link {
+  display: inline-flex;
+  overflow: hidden;
+  line-height: 1.05;
+}
+
+.split-char {
+  display: inline-block;
+  position: relative;
+  transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 18ms);
+}
+
+.split-link:hover .split-char,
+.split-link:focus-visible .split-char {
+  transform: translateY(-105%);
+}
+
+.split-char::after {
+  content: attr(data-char);
+  position: absolute;
+  left: 0;
+  top: 105%;
+  width: 100%;
+  height: 100%;
+}
+
+/* Slow dotted stamp rotation */
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 18s linear infinite;
+}
+
+/* Top-to-bottom concave arc-cut curtain sweep (exact sweet-tape.com slider transition) */
+@keyframes arc-curtain-sweep {
+  0% {
+    transform: translate3d(0, -102%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0%, 0);
+  }
+}
+
+.animate-arc-curtain {
+  animation: arc-curtain-sweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slow-spin,
+  .animate-arc-curtain {
+    animation: none !important;
+  }
+  .peel-tape {
+    --peel: 0 !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
